@@ -33,7 +33,7 @@ blockquote{margin:8px 0;color:var(--mut);font-style:italic}
 .toast{position:fixed;z-index:50;bottom:16px;left:16px;right:16px;margin:auto;max-width:480px;background:var(--card);border:1px solid var(--r);border-radius:12px;padding:12px 16px;animation:in .3s}
 .w span{cursor:pointer}.w span:hover{text-decoration:underline}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+footer{padding-bottom:90px!important;text-align:center;color:var(--mut);font-size:13px;padding:20px}
 .veil{position:fixed;inset:59px 0 0;z-index:7;background:#0006;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.veil.on{opacity:1;visibility:visible}
 nav{transform:translateX(30px);opacity:0;transition:transform .22s ease-out,opacity .22s,visibility .22s;will-change:transform,opacity}nav.on{opacity:1}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -51,7 +51,91 @@ nav .tiles button{border:1px solid var(--line);background:var(--bg);border-radiu
 video{width:100%;border-radius:12px;background:#000}
 .veil.on~.fab,.veil.on~.chat{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><div id="root"></div>
+
+[data-t=light]{--bg:#fff;--card:#fff;--line:#e6e7ee;--tx:#111217;--mut:#626775;--ac:#3a3fd4;--page:#cdd0e1}
+:root{--page:#15161d;--lime:#6fa52a}
+body{background:var(--page)}
+#root{max-width:1180px;margin:24px auto;background:var(--bg);border-radius:22px;min-height:calc(100vh - 48px);box-shadow:0 24px 60px #1a1c4022}
+@media(max-width:700px){#root{margin:0;border-radius:0;min-height:100vh}}
+header{border:0;border-radius:22px 22px 0 0;padding:16px 28px}
+button,.file{border-radius:99px}button.p,.file.p{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.card{border-radius:18px;box-shadow:0 8px 28px #1a1c400d}
+h1{font-size:clamp(34px,6vw,60px);font-weight:600;letter-spacing:-.02em}
+.top{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:0 12px}.top button{border:0;color:var(--mut)}.top button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 12px #1a1c4026}
+.scene{position:relative;height:310px;max-width:640px;margin:28px auto 0;border-radius:24px;background:radial-gradient(circle at 50% 60%,#3a3fd42e,transparent 65%);perspective:900px}
+.sheet{position:absolute;left:50%;top:14px;width:210px;height:280px;margin-left:-105px;padding:20px;text-align:left;background:#fff;color:#14162a;border-radius:14px;box-shadow:0 30px 60px #10123a45;overflow:hidden;animation:tilt 6s ease-in-out infinite}
+.sheet s{display:block;height:8px;margin-top:20px;border-radius:6px;background:#dfe1ea}.sheet s:nth-of-type(even){width:75%}.sheet .g{background:#38c98b}.sheet .y{background:#f5b73b}.sheet .r{background:#ff5d5d}
+.beam{position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(transparent,#3a3fd455);border-bottom:2px solid #3a3fd4;animation:scan 3s ease-in-out infinite}
+.tag{position:absolute;padding:9px 14px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card);border:2px solid;box-shadow:0 10px 24px #1a1c4030;animation:bob 3.5s ease-in-out infinite}.tag.g{border-color:var(--g)}.tag.y{border-color:var(--y)}.tag.r{border-color:var(--r)}
+@keyframes tilt{0%,100%{transform:rotateY(-18deg) rotateX(6deg)}50%{transform:rotateY(18deg) rotateX(2deg)}}@keyframes scan{to{top:100%}}@keyframes bob{50%{transform:translateY(-12px)}}
+select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+a{color:var(--ac)}
+
+.ld{display:flex;gap:16px;align-items:center}.orb{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;color:var(--ac)}
+.orb:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 10%,var(--lime),var(--ac));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 0);animation:sp 1.1s linear infinite}
+.orb svg{animation:pulse 1.4s ease-in-out infinite}.ldb{flex:1;min-width:0}.ldb b{display:block;animation:in .4s}
+.ldb em{font-style:normal;animation:blink 1.2s infinite}.ldb em:nth-child(2){animation-delay:.2s}.ldb em:nth-child(3){animation-delay:.4s}
+.ldb u{display:block;height:7px;margin-top:8px;border-radius:9px;background:linear-gradient(90deg,var(--line) 30%,var(--lime) 50%,var(--line) 70%) 0 0/250% 100%;animation:shim 1.6s linear infinite}.ldb u:nth-of-type(2){width:80%}.ldb u:nth-of-type(3){width:55%}
+@keyframes pulse{50%{transform:scale(1.2)}}@keyframes blink{50%{opacity:.15}}@keyframes shim{from{background-position:100% 0}to{background-position:-150% 0}}
+#intro{position:fixed;inset:0;z-index:99;cursor:pointer;overflow:hidden;color:#fff;animation:gone .1s 6.2s forwards}
+.half{position:absolute;left:0;right:0;height:50.5%;background:#090b14;animation:1s 5.2s cubic-bezier(.8,0,.15,1) forwards}.half.t{top:0;animation-name:up}.half.b{bottom:0;animation-name:down}
+.act{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px}
+.fine{animation:away .5s 2.9s forwards}.fine p{margin:7px 0;font:15px/1.4 Georgia,serif;color:#545a72;opacity:0;animation:rise .4s forwards;animation-delay:calc(var(--i)*.18s)}
+.fine p.hot{animation:rise .4s forwards,hot .5s 1.9s forwards;animation-delay:calc(var(--i)*.18s),1.9s}
+.laser{position:absolute;left:0;right:0;height:3px;top:0;background:#b6f36a;box-shadow:0 0 30px 8px #9bd14b88;opacity:0;animation:sweep 1.4s 1.4s ease-in-out}
+.name{animation:away .5s 5s forwards}.name h2{margin:0;font-size:clamp(52px,14vw,120px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 40%,#b6f36a 50%,#fff 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:wipe .9s 3.2s cubic-bezier(.7,0,.2,1) forwards,shine 1.6s 3.9s forwards}
+.name i{height:3px;width:0;background:#b6f36a;animation:grow .7s 3.7s forwards}.name p{color:#b9bfd0;font-size:18px;opacity:0;animation:rise .6s 4.1s forwards}
+#intro small{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#7d849b}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hot{to{color:#fff;background:#d6336c;transform:scale(1.2);padding:2px 12px;border-radius:6px}}
+@keyframes sweep{from{top:0;opacity:1}to{top:100%;opacity:1}}@keyframes away{to{opacity:0;transform:scale(1.25);filter:blur(12px)}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}@keyframes grow{to{width:min(320px,70vw)}}
+@keyframes up{to{transform:translateY(-100%)}}@keyframes down{to{transform:translateY(100%)}}@keyframes gone{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+.mq{overflow:hidden;margin-top:24px;-webkit-mask:linear-gradient(90deg,#0000,#000 15%,#000 85%,#0000)}.mq>div{display:flex;width:max-content;animation:mq 25s linear infinite}.mq span{padding:8px 16px;margin-right:10px;border:1px solid var(--line);border-radius:99px;white-space:nowrap;font-weight:600;color:var(--mut)}@keyframes mq{to{transform:translateX(-50%)}}
+.grid .flip{padding:0;border:0;background:none;height:210px;perspective:900px}.grid .flip>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}.flip.on>span{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:18px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);backface-visibility:hidden;font-weight:400}.face.back{transform:rotateY(180deg);background:var(--tx);color:var(--bg)}
+.card{background-image:radial-gradient(220px at var(--mx,-300px) var(--my,-300px),#6fa52a1f,transparent)}
+.glow{position:relative;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--line) 60%,var(--lime),var(--ac),var(--line)) border-box;animation:spinA 3s linear infinite}@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes spinA{to{--a:360deg}}
+.bar2{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;width:100%;border:0;border-radius:10px;text-align:left;padding:7px;font-size:13px}.bar2 i{height:9px;border-radius:9px;background:var(--line)}.bar2 u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--lime));transition:width .8s}.bar2.on{background:var(--line)}
+.dock{position:fixed;z-index:11;left:16px;bottom:18px;display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #0004}.dock button{border:0;width:42px;height:42px;padding:0;font-size:19px}.dock button:hover{transform:scale(1.3) translateY(-6px)}.dock .on{background:var(--tx);color:var(--bg)}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:absolute;left:50%;top:50%;white-space:nowrap;padding:10px 18px;border:4px solid #ff4d7d;border-radius:10px;color:#ff4d7d;background:#090b14e8;font-size:clamp(18px,5.5vw,40px);font-weight:800;opacity:0;animation:stamp .45s 2.3s cubic-bezier(.2,1.6,.4,1) forwards}@keyframes stamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(4)}to{opacity:1;transform:translate(-50%,-50%) rotate(-8deg)}}
+.fine{animation:shake .3s 2.5s,away .5s 3s forwards!important}@keyframes shake{25%{translate:-10px 4px}50%{translate:9px -5px}75%{translate:-5px 3px}}
+.half{animation-delay:6.2s!important}#intro{animation-delay:7.2s!important}
+.name{animation-delay:6s!important}.name h2{animation-delay:4.4s,4.9s!important}.name i{animation-delay:4.7s!important}.name p{animation-delay:5s!important}
+
+#intro.skip{pointer-events:none;animation:none!important}
+#intro.skip .act,#intro.skip canvas,#intro.skip small{animation:zap .4s ease-in forwards!important}
+#intro.skip .half.t{animation:upS .7s .35s cubic-bezier(.8,0,.15,1) forwards!important}
+#intro.skip .half.b{animation:downS .7s .35s cubic-bezier(.8,0,.15,1) forwards!important}
+#intro.skip:after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#b6f36a;box-shadow:0 0 40px 10px #9bd14b99;animation:slash .75s ease-out forwards}
+@keyframes zap{to{opacity:0;transform:scale(1.6);filter:blur(14px)}}@keyframes upS{to{transform:translateY(-100%)}}@keyframes downS{to{transform:translateY(100%)}}
+@keyframes slash{0%{transform:scaleX(0)}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(12);opacity:0}}
+html,body{overscroll-behavior-y:none}main{animation-fill-mode:backwards}
+
+.chat{transform-origin:calc(100% - 31px) calc(100% + 43px);animation:pop .55s cubic-bezier(.22,1.35,.36,1) both}
+.chat.full{transform-origin:100% 100%;animation:pop .45s cubic-bezier(.22,1,.36,1) both}
+.chat.out{animation:popOut .28s cubic-bezier(.5,0,.75,0) forwards;pointer-events:none}
+.chat .log>p{animation:in .4s .18s both}.chat .log>p:nth-child(2){animation-delay:.25s}.chat .log>p:nth-child(3){animation-delay:.32s}
+.fab{transition:transform .45s cubic-bezier(.22,1.8,.36,1)}.fab:active{transform:scale(.85)}.fab[aria-expanded=true] svg{transform:rotate(360deg)}.fab svg{transition:transform .55s cubic-bezier(.22,1.3,.36,1)}
+@keyframes pop{from{opacity:0;transform:scale(.08);border-radius:50%}40%{opacity:1}}
+@keyframes popOut{to{opacity:0;transform:scale(.08);border-radius:50%}}
+
+html.vt main{animation:none}main{animation:in .28s cubic-bezier(.22,1,.36,1) backwards}
+html.nav::view-transition-old(root){animation:vOut .28s cubic-bezier(.4,0,.2,1) both}
+html.nav::view-transition-new(root){animation:vIn .28s cubic-bezier(.4,0,.2,1) both}
+@keyframes vOut{to{transform:scale(.94);filter:brightness(.8)}}
+@keyframes vIn{from{clip-path:circle(0 at var(--px,50%) var(--py,50%))}to{clip-path:circle(160vmax at var(--px,50%) var(--py,50%))}}
+.grid button:active,nav .tiles button:active,.top button:active,.dock button:active{transform:scale(.94)}
+
+.top{position:relative;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:5px;border-radius:99px;border:1px solid var(--line);background:var(--card);flex-wrap:nowrap;justify-content:flex-start;gap:2px}
+.top>i{position:absolute;left:0;top:0;border-radius:99px;background:var(--tx);transition:transform .4s cubic-bezier(.3,1.4,.4,1),width .4s cubic-bezier(.3,1.4,.4,1),opacity .2s}
+.top button{position:relative;white-space:nowrap;padding:8px 14px;transition:color .3s}.top button.on{background:none;box-shadow:none;color:var(--bg)}
+@media(max-width:420px){.top button{padding:7px 8px;font-size:13px}}
+html.nav .top{view-transition-name:tabs}html.nav::view-transition-old(tabs){display:none}html.nav::view-transition-new(tabs){animation:none}
+</style></head><body><script>function skipIntro(e){e.classList.add("skip");setTimeout(()=>e.remove(),1100)}</script><div id="intro" onclick="skipIntro(this)" aria-label="Intro. Tap to skip"><div class="half t"></div><div class="half b"></div><canvas></canvas><div class="act fine"><p class="" style="--i:0">The borrower agrees to the terms set out herein</p><p class="" style="--i:1">subject to revision at the sole discretion of the lender</p><p class="hot" style="--i:2">a non-refundable processing fee shall apply</p><p class="" style="--i:3">together with taxes and incidental charges</p><p class="hot" style="--i:4">penal charges accrue on every delayed instalment</p><p class="hot" style="--i:5">foreclosure shall attract additional charges</p><p class="" style="--i:6">as may be decided from time to time</p><div class="laser"></div><div class="stamp">HIDDEN CHARGE</div></div><div class="act name"><h2>LoanHawk</h2><i></i><p>Nothing stays hidden.</p></div><small>Tap to skip</small></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence id="noise" type="fractalNoise" baseFrequency="0.03 0.08" numOctaves="1" result="n"/><feDisplacementMap id="warp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
@@ -112,7 +196,19 @@ function verify(x){
 function score(x,c){if(!x.clauses.length)return null;const v=verify(x);return Math.max(0,Math.round(100-x.clauses.reduce((a,k)=>a+({red:14,yellow:6}[k.level]||0),0)-(c?Math.min(25,Math.max(0,c.apr-c.R)*4):15)-v.items.filter(i=>!i.ok).length*3))}
 
 let TA=false;
-const TAMIL={'Home':'முகப்பு','About':'விவரம்','Promise vs Paper':'வாக்கும் ஆவணமும்','KFS Mismatch Detector':'KFS முரண்பாடுகள்','Ask the Bank':'வங்கியிடம் கேளுங்கள்','Negotiation Coach':'பேரம் பேச உதவி','Loan Compare':'கடன் ஒப்பீடு','Affordability Check':'கட்ட முடியுமா?','Prepayment Simulator':'முன்கூட்டியே செலுத்துதல்','Worst Case Simulator':'தவணை தவறினால்','Add-on Detector':'கூடுதல் கட்டணங்கள்','Jargon Tap':'சொல் விளக்கம்','WhatsApp Summary':'WhatsApp சுருக்கம்','Closure Checklist':'கடன் முடிப்புப் பட்டியல்','Cost':'செலவு','Risks':'அபாயங்கள்','Explain':'விளக்கம்','Verify':'சரிபார்ப்பு','Read every clause.':'ஒவ்வொரு விதியையும் படியுங்கள்.','Know the true cost.':'உண்மையான செலவை அறியுங்கள்.','Drop your agreement here':'உங்கள் ஒப்பந்தத்தை இங்கே சேர்க்கவும்','Upload PDF or photos':'PDF அல்லது படங்களைப் பதிவேற்றவும்','Upload another':'மற்றொன்றைப் பதிவேற்றவும்','Upload file':'கோப்பைப் பதிவேற்றவும்','Open camera':'கேமராவைத் திற','Scan document':'ஆவணத்தை ஸ்கேன் செய்','What you can check':'நீங்கள் சரிபார்க்கக்கூடியவை','How it works':'இது எப்படி வேலை செய்கிறது','Before you sign':'கையெழுத்திடும் முன்','Money planning':'பணத் திட்டமிடல்','Helpers':'உதவிகள்','Generate':'உருவாக்கு','Compare':'ஒப்பிடு','Listen':'கேள்','Stop':'நிறுத்து'};
+const TAMIL={'Loan Types':'கடன் வகைகள்','Bank Charges':'வங்கிக் கட்டணங்கள்','Home':'முகப்பு','About':'விவரம்','Promise vs Paper':'வாக்கும் ஆவணமும்','KFS Mismatch Detector':'KFS முரண்பாடுகள்','Ask the Bank':'வங்கியிடம் கேளுங்கள்','Negotiation Coach':'பேரம் பேச உதவி','Loan Compare':'கடன் ஒப்பீடு','Affordability Check':'கட்ட முடியுமா?','Prepayment Simulator':'முன்கூட்டியே செலுத்துதல்','Worst Case Simulator':'தவணை தவறினால்','Add-on Detector':'கூடுதல் கட்டணங்கள்','Jargon Tap':'சொல் விளக்கம்','WhatsApp Summary':'WhatsApp சுருக்கம்','Closure Checklist':'கடன் முடிப்புப் பட்டியல்','Cost':'செலவு','Risks':'அபாயங்கள்','Explain':'விளக்கம்','Verify':'சரிபார்ப்பு','Read every clause.':'ஒவ்வொரு விதியையும் படியுங்கள்.','Know the true cost.':'உண்மையான செலவை அறியுங்கள்.','Drop your agreement here':'உங்கள் ஒப்பந்தத்தை இங்கே சேர்க்கவும்','Upload PDF or photos':'PDF அல்லது படங்களைப் பதிவேற்றவும்','Upload another':'மற்றொன்றைப் பதிவேற்றவும்','Upload file':'கோப்பைப் பதிவேற்றவும்','Open camera':'கேமராவைத் திற','Scan document':'ஆவணத்தை ஸ்கேன் செய்','What you can check':'நீங்கள் சரிபார்க்கக்கூடியவை','How it works':'இது எப்படி வேலை செய்கிறது','Before you sign':'கையெழுத்திடும் முன்','Money planning':'பணத் திட்டமிடல்','Helpers':'உதவிகள்','Generate':'உருவாக்கு','Compare':'ஒப்பிடு','Listen':'கேள்','Stop':'நிறுத்து'};
+
+let stopMorph=()=>{};
+function morph(change){stopMorph();
+const grab=()=>{const w=document.createTreeWalker(document.getElementById('root'),4),m=new Map;for(let n;n=w.nextNode();)m.set(n,n.nodeValue);return m};
+const old=grab();ReactDOM.flushSync(change);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const seg=t=>window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('ta').segment(t),x=>x.segment):Array.from(t);
+const list=[];grab().forEach((v,n)=>{const o=old.get(n);if(o!==undefined&&o!==v)list.push({n,v,a:seg(o),b:seg(v),el:n.parentElement})});if(!list.length)return;
+const map=document.getElementById('warp'),noise=document.getElementById('noise'),t0=performance.now(),D=650;let id;
+list.forEach(x=>x.el.style.filter='url(#liquid)');
+stopMorph=()=>{cancelAnimationFrame(id);list.forEach(x=>{x.n.nodeValue=x.v;x.el.style.filter=''});stopMorph=()=>{}};
+const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D));if(k===1)return stopMorph();const w=Math.sin(Math.PI*k);map.setAttribute('scale',w*16);noise.setAttribute('baseFrequency',(.03+w*.05)+' '+(.08+w*.06));
+list.forEach(x=>{const len=Math.round(x.a.length+(x.b.length-x.a.length)*k),cut=(k-.15)/.7;x.n.nodeValue=Array.from({length:len},(_,i)=>(i/len<cut?x.b[i]:x.a[i])??x.b[i]??'').join('')});id=requestAnimationFrame(f)};id=requestAnimationFrame(f)}
 const T=s=>TA&&TAMIL[s]||s;
 const Btn=({p,...a})=>h`<button className=${p?'p':''} ...${a}/>`;
 const Card=({children,c=''})=>h`<div className=${'card '+c}>${children}</div>`;
@@ -121,7 +217,9 @@ const Logo=({s=28})=>h`<svg width=${s} height=${s} viewBox="0 0 32 32" fill="non
 const Slider=({label,v,set,min,max,step=1,show})=>h`<label>${label}: <b>${show??v}</b><input type="range" min=${min} max=${max} step=${step} value=${v} onChange=${e=>set(+e.target.value)}/></label>`;
 const Tabs=({list,v,set})=>h`<div className="tabs">${list.map(t=>h`<button key=${t} className=${t==v?'on':''} onClick=${()=>set(t)}>${T(t)}</button>`)}</div>`;
 const Modal=({title,close,children})=>h`<div className="modal" onClick=${close}><div className="card" role="dialog" onClick=${e=>e.stopPropagation()}><h3>${title}</h3>${children}<p><${Btn} onClick=${close}>Close<//></p></div></div>`;
-const Load=({t})=>h`<div className="row card" role="status"><div className="spin"/>${t||'Working'}</div>`;
+function Load({t}){const [i,setI]=S(0);React.useEffect(()=>{const id=setInterval(()=>setI(n=>n+1),1800);return()=>clearInterval(id)},[]);
+const label=t&&t!='Thinking'?t:['Reading the fine print','Checking the numbers','Looking for hidden charges','Writing it in plain words'][i%4];
+return h`<div className="card ld" role="status"><div className="orb"><${Logo} s=${26}/></div><div className="ldb"><b key=${label}>${label}<em>.</em><em>.</em><em>.</em></b><u/><u/><u/></div></div>`}
 function Camera({done,close,multiple}){
  const v=React.useRef(),[shots,setS]=S([]),[err,setE]=S('');
  React.useEffect(()=>{let st,dead;const no=()=>setE('Camera is blocked or unavailable here. Allow camera access, or open the deployed site in Chrome or Safari.');
@@ -211,24 +309,81 @@ function Report({x,set,ta,toast,tap}){
 const ABOUT=[['1. You upload','PDF text is read inside your browser. Photos and scanned pages go to Qwen on Groq to be transcribed.'],['2. Masking','Aadhaar, PAN and account numbers in the text are replaced before analysis. Photos cannot be masked before transcription, so cover those numbers before you take the picture.'],['3. Extractor agent','gpt-oss-120b turns the masked text into terms, fees and clauses.'],['4. Calculator agent','Plain code computes EMI, total cost and APR (monthly IRR × 12). No AI does the arithmetic.'],['5. Verifier agent','Code checks that each extracted number and quoted clause appears in the document.'],['6. Explainer agent','gpt-oss-120b explains the results in English or Tamil, and your device reads them aloud. If it has no Tamil voice, the text is sent to Google Translate’s speech service for audio.'],['Your data','LoanHawk has no server. Your document stays in memory and is cleared when you close or reload the page. Requests pass through a server function on your Vercel deployment to Groq, under Groq’s terms. The API key stays on the server. Only your theme is saved in this browser.']];
 
 function Copilot({x,ta,toast,tap}){
- const [open,setO]=S(false),[full,setF]=S(false),[q,setQ]=S(''),[chat,setC]=S([]),[busy,run]=useJob(toast);
+ const [open,setO]=S(false),[full,setF]=S(false),[q,setQ]=S(''),[chat,setC]=S([]),[busy,run]=useJob(toast),[out,setOut]=S(false);
+ const toggle=()=>{if(out)return;if(!open)return setO(true);setOut(true);setTimeout(()=>{setO(false);setF(false);setOut(false)},280)};
  React.useEffect(()=>setC([]),[x?.text]);
  const send=t=>{const m=mask(t.trim());if(!m||busy)return;run(async()=>{const task='Earlier chat: '+JSON.stringify(chat.slice(-4))+'\nQuestion: '+m;const a=x?await ask(x,task,ta):await ai('You are Hawkeye, a loan assistant for Indian borrowers. No agreement is uploaded, so answer generally and briefly, without markdown. '+say(ta)+'\n'+task);setC(l=>[...l,[m,a]]);setQ('')})};
- return h`${open&&h`<section className=${'chat'+(full?' full':'')} aria-label="Hawkeye copilot"><div><${Logo}/><b style=${{marginRight:'auto'}}>Hawkeye<br/><small>${x?'Reading your agreement':'General loan help'}</small></b><${Btn} onClick=${()=>setF(!full)}>${full?'Exit full screen':'Full screen'}<//><${Btn} aria-label="Close chat" onClick=${()=>setO(false)}>✕<//></div>
+ return h`${open&&h`<section className=${'chat'+(full?' full':'')+(out?' out':'')} aria-label="Hawkeye copilot"><div><${Logo}/><b style=${{marginRight:'auto'}}>Hawkeye<br/><small>${x?'Reading your agreement':'General loan help'}</small></b><${Btn} onClick=${()=>setF(!full)}>${full?'Exit full screen':'Full screen'}<//><${Btn} aria-label="Close chat" onClick=${toggle}>✕<//></div>
  <div className="log">${!chat.length&&(x?['What is the riskiest clause?','What happens if I miss an EMI?','Can I close this loan early?']:['What is APR?','What should I check before signing?']).map(s=>h`<p key=${s}><${Btn} onClick=${()=>send(s)}>${s}<//></p>`)}${chat.map(([a,b],i)=>h`<div key=${i}><div className="msg me">${a}</div><div className="msg"><${Words} text=${b} tap=${tap}/><${Btn} aria-label="Listen" onClick=${()=>speak(b,ta,toast)}>${T('Listen')}<//></div></div>`)}${busy&&h`<${Load} t="Thinking"/>`}</div>
  <div><input aria-label="Message Hawkeye" placeholder="Ask Hawkeye" value=${q} onChange=${e=>setQ(e.target.value)} onKeyDown=${e=>e.key=='Enter'&&!e.nativeEvent.isComposing&&send(q)}/><${Btn} p onClick=${()=>send(q)}>Send<//></div></section>`}
- ${!(open&&full)&&h`<button className="fab" aria-label="Open Hawkeye copilot" onClick=${()=>setO(!open)}><${Logo} s=${34}/></button>`}`}
+ ${!(open&&full)&&h`<button className="fab" aria-label="Open Hawkeye copilot" aria-expanded=${open} onClick=${toggle}><${Logo} s=${34}/></button>`}`}
 
 const DESC=['Check what staff said against the contract','Spot gaps between the KFS and agreement','Questions to raise before signing','What to push back on, and how','See which offer costs less','Can your budget carry this EMI?','See what paying early saves','What missed EMIs could cost','Find insurance and extras bundled in','Tap any word for its meaning','A short note for your family','NOC and documents to collect'];
 const GROUPS=[['Before you sign',[0,1,2,3,8]],['Money planning',[4,5,6,7]],['Helpers',[9,10,11]]];
 const FAQ=[['What can I upload?','A PDF, or JPG, PNG or WebP photos, up to 10 MB each.'],['What is real APR?','The yearly cost of the loan once fees and charges are counted along with interest.'],['Is my agreement stored?','LoanHawk does not save it. Text and images are sent through your deployment to Groq for analysis.']];
 
+
+const TYPES=[['Home loan','Buy, build or repair a house.','The property','15–30 years'],['Personal loan','Any personal need, such as a wedding or medical bill. Usually costs more than secured loans.','None','1–7 years'],['Education loan','Tuition and living costs for studies. Repayment usually starts after the course.','Often none for smaller amounts','Up to about 15 years'],['Vehicle loan','Buy a car or two-wheeler.','The vehicle','1–7 years'],['Gold loan','Quick cash against your gold. You can lose the gold if you do not repay.','Gold jewellery or coins','A few months to 3 years'],['Business loan','Stock, equipment or growth for a business. Includes Mudra loans for small units.','Depends on amount and scheme','1–10 years'],['Loan against property','A larger amount against a house or land you already own.','Your property','Up to about 15 years'],['Agriculture loan','Crops and farm equipment, including the Kisan Credit Card.','Depends on amount','Season to several years'],['Loan against FD or insurance','Borrow without breaking your deposit or policy.','The FD or policy','Up to its term']];
+const pc=(a,p,lo=0,hi=Infinity)=>Math.min(hi,Math.max(lo,a*p/100));
+const HOME='https://realcostiq.com/in/blog/home-loan-processing-legal-technical-charges-india/';
+// [processing fee text, highest fee fn, other charges, prepayment]
+const BANKS={'Home loan':{
+'SBI':['0.35%, min ₹5,000, max ₹15,000 (concessions or waivers may apply)',a=>pc(a,.35,5000,15000),'No separate legal or valuation fee shown; ask','Nil on floating rate'],
+'HDFC Bank':['Salaried or self-employed professional: up to 0.50% or ₹4,000, whichever is higher. Others can be up to 1.50%',a=>pc(a,.5,4000),'Admin up to ₹5,000; CERSAI up to ₹100; stamp duty at actual','Nil on floating; 2% on fixed'],
+'ICICI Bank':['Up to 2% in its charges table, but 0.5% in its FAQ. Ask which applies',a=>pc(a,2),'Admin 0.25% or ₹5,000, whichever is lower; CERSAI ₹50–100','2% on fixed rate'],
+'Axis Bank':['Up to 1% or ₹10,000, whichever is higher; ₹5,000 paid on application',a=>pc(a,1,10000),'Admin ₹0; stamp duty as per state','Nil on floating; 2% on fixed'],
+'Kotak Mahindra':['Up to 2% in its table, but 0.5% (salaried) or 1% (self-employed) in its FAQ',a=>pc(a,2),'Valuation up to ₹5,000; stamp duty as per state','Nil on floating; on fixed, 1% per remaining year, max 3%'],
+'Bank of Baroda':['Up to ₹50 lakh: 0.50% (₹8,500–15,000). Above: 0.25% (₹8,500–25,000)',a=>a<=5000000?pc(a,.5,8500,15000):pc(a,.25,8500,25000),'Ask for legal and valuation charges','Nil on floating rate',1],
+'PNB':['Sources disagree: 0.35% (₹2,500–15,000) or 1% (min ₹10,000)',a=>pc(a,1,10000),'Ask for legal and valuation charges','Nil on floating rate',1],
+'Canara Bank':['0.50%, ₹1,500 to ₹10,000 (ask about waivers)',a=>pc(a,.5,1500,10000),'Ask for legal and valuation charges','Nil on floating rate',1],
+'Union Bank':['0.50%, ₹2,500 to ₹20,000',a=>pc(a,.5,2500,20000),'Ask for legal and valuation charges','Nil on floating rate',1],
+'IDFC FIRST':['Up to 3%',a=>pc(a,3),'Ask for legal and valuation charges','Nil on floating rate',1],
+'IndusInd Bank':['Up to 1%, non-refundable',a=>pc(a,1),'Ask for legal and valuation charges','Nil on floating rate',1]},
+'Personal loan':{
+'SBI':['Up to 1.5%, ₹1,000 to ₹15,000',a=>pc(a,1.5,1000,15000),'Ask about stamp duty and insurance','Sources disagree (nil to 3%). Check your KFS'],
+'HDFC Bank':['Up to ₹6,500',a=>6500,'Ask about stamp duty and insurance','4% up to 24 EMIs, 3% for 25–36, 2% after'],
+'ICICI Bank':['Up to 2%',a=>pc(a,2),'Ask about stamp duty and insurance','3% before 24 EMIs, nil after'],
+'Axis Bank':['Up to 2%',a=>pc(a,2),'Ask about stamp duty and insurance','Loans under ₹10 lakh: 3% up to 36 EMIs, 2% after. Some sources differ'],
+'Kotak Mahindra':['Up to 5%',a=>pc(a,5),'Ask about stamp duty and insurance','4% up to 3 years, 2% after. Some sources differ'],
+'Bank of Baroda':['Up to 2%, max ₹10,000 (nil for some government staff)',a=>pc(a,2,0,10000),'Ask about stamp duty and insurance','No pre-closure charge listed'],
+'Canara Bank':['Up to 0.5%, max ₹5,000',a=>pc(a,.5,0,5000),'Ask about stamp duty and insurance','Nil'],
+'Union Bank':['Up to 1%, max ₹7,500',a=>pc(a,1,0,7500),'Ask about stamp duty and insurance','Nil on floating rate; check fixed'],
+'IDFC FIRST':['Up to 3.5% (a zero-fee offer was listed to 31 December 2026)',a=>pc(a,3.5),'Ask about stamp duty and insurance','Sources disagree (nil to 5%). Check your KFS'],
+'IndusInd Bank':['Up to 3.5% (limited offers may be lower)',a=>pc(a,3.5),'Ask about stamp duty and insurance','About 4% to 5%']}};
+
+function Count({v}){const [n,setN]=S(0),from=React.useRef(0);React.useEffect(()=>{const a=from.current,t0=performance.now();let id;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700)),x=a+(v-a)*(1-(1-k)**3);from.current=x;setN(x);if(k<1)id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>cancelAnimationFrame(id)},[v]);return rs(n)}
+const Marquee=()=>h`<div className="mq" aria-hidden="true"><div>${[0,1].flatMap(j=>Object.keys(BANKS['Home loan']).map(b=>h`<span key=${j+b}>${b}</span>`))}</div></div>`;
+function Flip({n,w,sec,t}){const [f,setF]=S(false);return h`<button className=${'flip'+(f?' on':'')} aria-pressed=${f} onClick=${()=>setF(!f)}><span><span className="face"><b>${n}</b><span>${w}</span><small>Tap for details ↻</small></span><span className="face back"><b>Security</b><span>${sec}</span><b>Typical term</b><span>${t}</span></span></span></button>`}
+function Bars({type,amt,bank,pick}){const l=Object.entries(BANKS[type]).map(([n,d])=>[n,d[1](amt)*1.18]).sort((a,b)=>a[1]-b[1]),max=l[l.length-1][1]||1;return h`<${Card}><h3>Compare all banks</h3><p className="mut">Highest listed processing fee with GST, lowest first. Tap a bank.</p>${l.map(([n,f])=>h`<button key=${n} className=${'bar2'+(n==bank?' on':'')} onClick=${()=>pick(n)}><span>${n}</span><i><u style=${{width:f/max*100+'%'}}/></i><b>${rs(f)}</b></button>`)}<//>`}
+const Dock=({page,go})=>h`<div className="dock">${[['Home','⌂'],['Loan Types','▤'],['Bank Charges','₹'],['About','ⓘ']].map(([p,i])=>h`<button key=${p} aria-label=${p} title=${p} className=${page==p?'on':''} onClick=${()=>go(p)}>${i}</button>`)}</div>`;
+function LoanTypes(){return h`<div className="hero"><h2>Types of loans</h2><p className="mut">A secured loan is backed by something you own. An unsecured loan is not, so it usually costs more.</p></div><div className="grid">${TYPES.map(([n,w,sec,t])=>h`<${Flip} key=${n} n=${n} w=${w} sec=${sec} t=${t}/>`)}</div>`}
+const ALL=['State Bank of India','Bank of Baroda','Bank of India','Bank of Maharashtra','Canara Bank','Central Bank of India','Indian Bank','Indian Overseas Bank','Punjab National Bank','Punjab & Sind Bank','UCO Bank','Union Bank of India','Axis Bank','Bandhan Bank','City Union Bank','CSB Bank','DCB Bank','Dhanlaxmi Bank','Federal Bank','HDFC Bank','ICICI Bank','IDBI Bank','IDFC FIRST Bank','IndusInd Bank','Jammu & Kashmir Bank','Karnataka Bank','Karur Vysya Bank','Kotak Mahindra Bank','Nainital Bank','RBL Bank','South Indian Bank','Tamilnad Mercantile Bank','YES Bank','AU Small Finance Bank','Equitas Small Finance Bank','ESAF Small Finance Bank','Jana Small Finance Bank','Ujjivan Small Finance Bank','Utkarsh Small Finance Bank','Suryoday Small Finance Bank','Tamil Nadu Grama Bank','LIC Housing Finance','Bajaj Finance','Tata Capital','Muthoot Finance','Manappuram Finance'];
+function Search(){const [bank,setB]=S(''),[type,setT]=S('Home loan'),[out,setO]=S(null),[busy,setL]=S(false);
+const go=async()=>{const b=bank.trim();if(!b||busy)return;setL(true);setO(null);try{const r=await fetch('/api/charges',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bank:b,type})}),d=await r.json();if(!r.ok||!d.text)throw Error(d.error);setO({b,type,text:d.text})}catch(e){setO({err:(e.message&&!/JSON|fetch/i.test(e.message))?e.message:'Live search works only after you deploy to Vercel with GROQ_API_KEY.'})}setL(false)};
+return h`<${Card} c="glow"><h3>Search any bank online</h3><label>Bank name<input type="search" list="banks" placeholder="Start typing, e.g. Karur Vysya" value=${bank} onChange=${e=>setB(e.target.value)} onKeyDown=${e=>e.key=='Enter'&&go()}/></label><datalist id="banks">${ALL.map(b=>h`<option key=${b} value=${b}/>`)}</datalist><label>Loan type<select value=${type} onChange=${e=>setT(e.target.value)}>${['Home loan','Personal loan','Education loan','Vehicle loan','Gold loan','Business loan','Loan against property'].map(t=>h`<option key=${t}>${t}</option>`)}</select></label><div className="row"><${Btn} p disabled=${busy||!bank.trim()} onClick=${go}>Search online<//></div><//>
+${busy&&h`<${Load} t="Searching bank websites"/>`}${out&&(out.err?h`<${Card}><p role="alert">${out.err}</p><//>`:h`<${Card}><h3>${out.b}: ${out.type}</h3><div style=${{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>${out.text.split(/(https?:\/\/[^\s)\]]+)/).map((p,i)=>i%2?h`<a key=${i} href=${p} target="_blank" rel="noreferrer">${p}</a>`:p)}</div><p><small>Found by AI web search. It can be wrong or out of date, so check the source and ask the bank.</small></p><//>`)}`}
+function Charges(){const [type,setT]=S('Home loan'),[bank,setB]=S(''),[amt,setA]=S(1000000);const d=BANKS[type][bank],fee=d&&amt>0?d[1](+amt):0;
+return h`<div className="hero"><h2>Bank charges</h2><p className="mut">Pick your bank before you visit, so no fee surprises you.</p></div><${Search}/><h3>Quick estimate for popular banks</h3><${Card}><label>Loan type<select value=${type} onChange=${e=>setT(e.target.value)}>${Object.keys(BANKS).map(k=>h`<option key=${k}>${k}</option>`)}</select></label><label>Bank<select value=${bank} onChange=${e=>setB(e.target.value)}><option value="">Select your bank</option>${Object.keys(BANKS[type]).map(k=>h`<option key=${k}>${k}</option>`)}</select></label><${Num} label="Loan amount (₹)" v=${amt} set=${setA}/><//>
+${d&&h`<${Card} c="glow"><h3>${bank}: ${type}</h3><p className="mut">Highest listed processing fee, with 18% GST</p><div className="big"><${Count} v=${fee*1.18}/></div><p className="mut">${rs(fee)} fee + ${rs(fee*.18)} GST</p><table><tbody>${[['Processing fee',d[0]],['Other charges',d[2]],['Prepayment or closure',d[3]]].map(([k,v])=>h`<tr key=${k}><th>${k}</th><td>${v}</td></tr>`)}</tbody></table>
+<p><small>${type=='Home loan'&&!d[4]?h`From bank fee pages as read by <a href=${HOME} target="_blank" rel="noreferrer">RealCostIQ</a> on 25 November 2026 (SBI card rate read 17 October).`:'From third-party comparison sites, checked 2 January 2027, not from the banks directly.'} Fees change and offers vary, so confirm with the bank.</small></p><//>`}
+${amt>0&&h`<${Bars} type=${type} amt=${+amt} bank=${bank} pick=${setB}/>`}
+<${Card}><h3>Ask the bank before paying</h3><p>Ask for the Key Facts Statement (KFS) with every fee and the APR in writing.</p><p>Ask if the processing fee is refunded if the loan is rejected, and if it can be waived.</p><p>Ask whether any insurance is optional.</p><//>`}
+
+if(document.startViewTransition)document.documentElement.classList.add('vt');
+addEventListener('pointerdown',e=>{const s=document.documentElement.style;s.setProperty('--px',e.clientX+'px');s.setProperty('--py',e.clientY+'px')},true);
+function Glider({page,go}){const ref=React.useRef();
+const place=()=>{const n=ref.current,p=n.firstChild,b=n.querySelector('button.on');p.style.opacity=b?1:0;if(b){p.style.width=b.offsetWidth+'px';p.style.height=b.offsetHeight+'px';p.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}};
+React.useLayoutEffect(place);
+React.useEffect(()=>{const o=new ResizeObserver(place);ref.current.querySelectorAll('button').forEach(b=>o.observe(b));o.observe(ref.current);return()=>o.disconnect()},[]);
+return h`<div className="top" ref=${ref}><i aria-hidden="true"/>${['Home','Loan Types','Bank Charges','About'].map(p=>h`<button key=${p} className=${page==p?'on':''} onClick=${()=>go(p)}>${T(p)}</button>`)}</div>`}
 function App(){
- const [page,setPage]=S('Home'),[menu,setMenu]=S(false),[light,setL]=S(store.get('theme')=='light'),[ta,setTa]=S(false),[x,setX]=S(null),[msg,setMsg]=S(''),[word,setW]=S(null),[over,setOver]=S(false),[busy,run]=useJob(setMsg),[id,setId]=S(0);
+ const [page,setPage]=S('Home'),[menu,setMenu]=S(false),[light,setL]=S(store.get('theme')!='dark'),[ta,setTa]=S(false),[x,setX]=S(null),[msg,setMsg]=S(''),[word,setW]=S(null),[over,setOver]=S(false),[busy,run]=useJob(setMsg),[id,setId]=S(0);
  document.documentElement.dataset.t=light?'light':'';TA=ta;
  React.useEffect(()=>{const k=e=>e.key=='Escape'&&setMenu(false);addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
  React.useEffect(()=>{if(msg){const t=setTimeout(()=>setMsg(''),7000);return()=>clearTimeout(t)}},[msg]);
- const go=p=>{setPage(p);setMenu(false);hush();scrollTo(0,0)};
+ const go=p=>{hush();const d=document.documentElement,apply=()=>{ReactDOM.flushSync(()=>{setPage(p);setMenu(false)});scrollTo(0,0)};
+ if(p===page||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return apply();
+ d.classList.add('nav');const v=document.startViewTransition(apply);v.finished.finally(()=>d.classList.remove('nav'))};
  const tap=w=>{if(!w)return;setW({w,m:''});ai(`Explain the loan term or word "${mask(w)}" in two short sentences. If Tamil is requested, translate the meaning. ${say(ta)}`).then(m=>setW(o=>o&&{w,m})).catch(e=>{setW(null);setMsg(e.message)})};
  const upload=files=>run(async s=>{let text='',photo=false;for(const f of files){const d=await readFile(f,s);text+=d.text+'\n';photo=photo||d.photo}const y=await extract(text,s);setX({...y,photo});setId(i=>i+1)});
  const theme=e=>{const v=!light,d=document.documentElement,X=e.clientX,Y=e.clientY;const apply=()=>{d.dataset.t=v?'light':'';ReactDOM.flushSync(()=>setL(v));store.set('theme',v?'light':'dark')};if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return apply();document.startViewTransition(apply).ready.then(()=>d.animate({clipPath:[`circle(0 at ${X}px ${Y}px)`,`circle(150vmax at ${X}px ${Y}px)`]},{duration:450,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}))};
@@ -236,20 +391,37 @@ function App(){
  const c=x&&calc(x);
  const needDoc=h`<${Card}><h3>No agreement yet</h3><p>Upload one to use this tool.</p><${Btn} p onClick=${()=>go('Home')}>Go to upload<//><//>`;
  let body;
- if(page=='Home')body=h`${!x&&h`<div className="hero"><${Logo} s=${84}/><h1>${T('Read every clause.')}<br/>${T('Know the true cost.')}</h1><p className="mut">LoanHawk finds the real APR and the risky terms in your loan agreement, in English or Tamil.</p></div>`}
+ if(page=='Home')body=h`${!x&&h`<div className="hero"><${Logo} s=${84}/><h1>${T('Read every clause.')}<br/>${T('Know the true cost.')}</h1><p className="mut">LoanHawk finds the real APR and the risky terms in your loan agreement, in English or Tamil.</p><div className="row" style=${{justifyContent:'center',marginTop:16}}><${Btn} p onClick=${()=>go('Bank Charges')}>Check bank charges<//><${Btn} onClick=${()=>go('Loan Types')}>Explore loan types<//></div><${Marquee}/><div className="scene" aria-hidden="true"><div className="sheet"><b>Loan agreement</b>${['','g','','y','','r',''].map((c,i)=>h`<s key=${i} className=${c}/>`)}<div className="beam"/></div>${[['g','Interest rate read','3%','18%'],['y','Processing fee spotted','66%','38%'],['r','Penalty clause flagged','1%','68%']].map(([c,t,l,top],i)=>h`<span key=${t} className=${'tag '+c} style=${{left:l,top,animationDelay:i*.8+'s'}}>${t}</span>`)}</div></div>`}
  <div className=${'card drop'+(over?' over':'')} onDragOver=${e=>{e.preventDefault();setOver(true)}} onDragLeave=${()=>setOver(false)} onDrop=${drop}><h3>${T('Drop your agreement here')}</h3><div className="row"><${Pick} p multiple label=${x?'Upload another':'Upload PDF or photos'} onFiles=${upload}/>${x&&h`<${Btn} onClick=${()=>setX(null)}>Remove<//>`}</div></div>
  ${busy&&h`<${Load} t=${busy}/>`}${x&&h`<${Report} key=${id} x=${x} set=${setX} ta=${ta} toast=${setMsg} tap=${tap}/>`}
  ${!x&&h`<h2>${T('What you can check')}</h2><div className="grid">${TOOLS.map((t,i)=>h`<button key=${t} onClick=${()=>go(t)}>${T(t)}<small>${DESC[i]}</small></button>`)}</div>
  <h2 style=${{marginTop:32}}>${T('How it works')}</h2><div className="grid">${[['1. Extractor','Reads terms, fees and clauses'],['2. Calculator','Works out EMI and APR in code'],['3. Verifier','Checks numbers against your document'],['4. Explainer','Puts the risks in plain words']].map(([a,b])=>h`<${Card} key=${a}><h3>${a}</h3><small>${b}</small><//>`)}</div>
  <h2>Common questions</h2>${FAQ.map(([a,b])=>h`<details key=${a}><summary>${a}</summary><p className="mut">${b}</p></details>`)}`}`;
+ else if(page=='Loan Types')body=h`<${LoanTypes}/>`;else if(page=='Bank Charges')body=h`<${Charges}/>`;
  else if(page=='About')body=h`<h2>How LoanHawk works</h2><p className="mut">Upload → Extractor → Calculator → Verifier → Explainer</p>${ABOUT.map(([t,d])=>h`<${Card} key=${t}><h3>${t}</h3><p>${d}</p><//>`)}`;
  else{const i=TOOLS.indexOf(page);let v;
   if(page=='Loan Compare')v=h`<${Compare} key=${id} x=${x} toast=${setMsg}/>`;else if(page=='Affordability Check')v=h`<${Afford} c=${c}/>`;else if(page=='Jargon Tap')v=h`<${Jargon} x=${x} tap=${tap}/>`;else if(PROMPTS[page])v=h`<${AiTool} key=${page+id} name=${page} x=${x} ta=${ta} toast=${setMsg} tap=${tap}/>`;else v=h`<${Sim} key=${page+id} Tool=${page[0]=='P'?Prepay:Worst} x=${x}/>`;
   body=h`<${Btn} onClick=${()=>go('Home')}>← ${T('Home')}<//><div className="hero"><h2>${T(page)}</h2><p className="mut">${DESC[i]}</p></div>${v}`}
- return h`<header><b onClick=${()=>go('Home')}><${Logo} s=${24}/> LoanHawk</b><${Toggle} label="தமிழ்" on=${ta} set=${setTa}/><${Btn} aria-label="Change theme" onClick=${theme}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style=${{verticalAlign:'middle'}}>${light?h`<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>`:h`<path d="M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/>`}</svg><//><button className=${'ham'+(menu?' x':'')} aria-label="Menu" aria-expanded=${menu} onClick=${()=>setMenu(!menu)}><i/><i/><i/></button></header>
+ return h`<header><b onClick=${()=>go('Home')}><${Logo} s=${24}/> LoanHawk</b><${Toggle} label="தமிழ்" on=${ta} set=${v=>morph(()=>setTa(v))}/><${Btn} aria-label="Change theme" onClick=${theme}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style=${{verticalAlign:'middle'}}>${light?h`<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>`:h`<path d="M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/>`}</svg><//><button className=${'ham'+(menu?' x':'')} aria-label="Menu" aria-expanded=${menu} onClick=${()=>setMenu(!menu)}><i/><i/><i/></button></header>
  <div className=${'veil'+(menu?' on':'')} onClick=${()=>setMenu(false)}/><nav className=${menu?'on':''}><div className="row"><${Btn} onClick=${()=>go('Home')}>${T('Home')}<//><${Btn} onClick=${()=>go('About')}>${T('About')}<//></div>${GROUPS.map(([g,ids])=>h`<h4 key=${g}>${T(g)}</h4><div className="tiles" key=${g+'t'}>${ids.map(i=>h`<button key=${i} onClick=${()=>go(TOOLS[i])}>${T(TOOLS[i])}</button>`)}</div>`)}</nav>
- <main key=${page}>${body}</main><${Copilot} x=${x} ta=${ta} toast=${setMsg} tap=${tap}/><footer>This is not legal or financial advice.</footer>
+ <${Glider} page=${page} go=${go}/>
+ <main key=${page}>${body}</main><${Copilot} x=${x} ta=${ta} toast=${setMsg} tap=${tap}/><${Dock} page=${page} go=${go}/><footer>This is not legal or financial advice.</footer>
  ${word&&h`<${Modal} title=${word.w} close=${()=>setW(null)}>${word.m?h`<p>${word.m}</p>`:h`<${Load}/>`}<//>`}
  ${msg&&h`<div className="toast" role="alert" onClick=${()=>setMsg('')}>${msg}</div>`}`}
 ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
+</script><script>
+(()=>{const box=document.getElementById('intro'),c=box&&box.querySelector('canvas');if(!c)return;const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),fs=Math.min(120,W*.17);
+const o=document.createElement('canvas');o.width=W;o.height=H;const t=o.getContext('2d');t.font='800 '+fs+'px sans-serif';t.textAlign='center';t.textBaseline='middle';const y=box.querySelector('.name h2').getBoundingClientRect();t.fillText('LoanHawk',W/2,y.top+y.height/2);
+const d=t.getImageData(0,0,W,H).data,P=[],step=W<600?4:5;for(let py=0;py<H;py+=step)for(let px=0;px<W;px+=step)if(d[(py*W+px)*4+3]>128){const a=Math.random()*6.28,r=Math.max(W,H)*(.4+Math.random()*.6);P.push([px,py,W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,Math.random()*.4])}
+const t0=performance.now();(function f(now){if(!box.isConnected)return;const s=((now||t0)-t0)/1000;g.clearRect(0,0,W,H);if(s>3){g.globalAlpha=s>4.6?Math.max(0,1-(s-4.6)*2):1;for(const p of P){const k=Math.max(0,Math.min(1,(s-3-p[4])/1.1)),e=1-(1-k)**4;g.fillStyle=k<1?'#b6f36a':'#fff';g.fillRect(p[2]+(p[0]-p[2])*e,p[3]+(p[1]-p[3])*e,2.5,2.5)}}requestAnimationFrame(f)})()})();
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+</script><script>setTimeout(()=>document.getElementById('intro')?.remove(),7400)</script><script>
+(()=>{let y0=null,x0=0,dir=0,el=null;
+const end=()=>{if(el&&dir){const m=el;m.style.transition='transform .7s cubic-bezier(.25,2.2,.4,1)';m.style.transform='scaleY(1)';setTimeout(()=>{if(!dir||el!==m)m.style.transform=m.style.transition=''},720)}y0=null;dir=0};
+addEventListener('touchstart',e=>{end();el=e.target.closest&&e.target.closest('main');if(!el||e.touches.length>1||e.target.closest('input,select,textarea,.modal'))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchmove',e=>{if(y0===null)return;const y=e.touches[0].clientY,d=y-y0,top=scrollY<=0,bot=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+if(!dir){if(Math.abs(e.touches[0].clientX-x0)>Math.abs(d))return void(y0=null);if(top&&d>0)dir=1;else if(bot&&d<0)dir=-1;else return void(y0=y)}
+const p=Math.max(0,d*dir);e.cancelable&&e.preventDefault();const k=.18*(1-Math.exp(-p/300));
+el.style.transition='';el.style.transformOrigin=dir>0?'50% 0':'50% 100%';el.style.transform='scaleY('+(1+k*Math.min(1,innerHeight/el.offsetHeight*1.5))+') translateY('+dir*p*.12+'px)'},{passive:false});
+addEventListener('touchend',end);addEventListener('touchcancel',end);})();
 </script></body></html>
